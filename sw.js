@@ -1,6 +1,7 @@
 "use strict";
 
-const CACHE_NAME = 'kassa-pwa-v1';
+// Verhoog dit versienummer bij elke nieuwe deploy (v2, v3, ...)
+const CACHE_NAME = 'kassa-pwa-v2';
 const urlsToCache = [
     './index.html',
     './css/style.css',
@@ -11,10 +12,15 @@ const urlsToCache = [
 
 // Installatie: sla bestanden op in de cache
 self.addEventListener('install', event => {
+    // Nieuwe versie meteen activeren, zonder te wachten tot alle tabbladen gesloten zijn
+    self.skipWaiting();
+
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then(cache => {
-                return cache.addAll(urlsToCache);
+                // cache: 'reload' zorgt dat de bestanden vers van de server komen
+                // en niet uit de gewone browsercache
+                return cache.addAll(urlsToCache.map(url => new Request(url, { cache: 'reload' })));
             })
     );
 });
@@ -30,7 +36,7 @@ self.addEventListener('fetch', event => {
     );
 });
 
-// Activering: oude caches opruimen indien nodig
+// Activering: oude caches opruimen en meteen de open pagina's overnemen
 self.addEventListener('activate', event => {
     event.waitUntil(
         caches.keys().then(cacheNames => {
@@ -41,6 +47,6 @@ self.addEventListener('activate', event => {
                     }
                 })
             );
-        })
+        }).then(() => self.clients.claim())
     );
 });
