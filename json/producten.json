@@ -112,6 +112,14 @@
         "kleur": "#f59e0b"
     },
     {
+        "naam": "Orangina",
+        "prijs": 2,
+        "categorie": [
+            "Frisdrank"
+        ],
+        "kleur": "#f59e0b"
+    },
+    {
         "naam": "Tön. Orange",
         "prijs": 2.5,
         "categorie": [

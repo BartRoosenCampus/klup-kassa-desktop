@@ -1,7 +1,7 @@
 "use strict";
 
 // Verhoog dit versienummer bij elke nieuwe deploy (v2, v3, ...)
-const CACHE_NAME = 'kassa-pwa-v2';
+const CACHE_NAME = 'kassa-pwa-v3';
 const urlsToCache = [
     './index.html',
     './css/style.css',
